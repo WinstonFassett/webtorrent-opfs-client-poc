@@ -76,10 +76,10 @@ export const StorageWarning: React.FC<StorageWarningProps> = ({
                     </span>
                   </div>
                   {storageInfo.usage && storageInfo.quota && (
-                    <div className="w-full bg-green-200 rounded-full h-2">
+                    <div className="w-full bg-green-300 rounded-full h-2 overflow-hidden">
                       <div
-                        className="bg-green-600 h-2 rounded-full transition-all duration-300"
-                        style={{ width: `${Math.min(getStorageUsagePercentage(), 100)}%` }}
+                        className="bg-green-700 h-2 rounded-full transition-all duration-300"
+                        style={{ width: `${Math.min(getStorageUsagePercentage(), 100)}%`, minWidth: storageInfo.usage > 0 ? 8 : 0 }}
                       />
                     </div>
                   )}

@@ -102,13 +102,13 @@ export const AddTorrentModal: React.FC<AddTorrentModalProps> = ({
                   value={magnetURI}
                   onChange={(e) => setMagnetURI(e.target.value)}
                   placeholder="magnet:?xt=urn:btih:..."
-                  className="w-full h-24 px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 resize-none"
+                  className="w-full h-24 px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-600 focus:border-primary-600 resize-none"
                   required
                 />
               </div>
               <button
                 type="submit"
-                className="w-full bg-blue-600 text-white py-2 px-4 rounded-lg hover:bg-blue-700 transition-colors font-medium"
+                className="w-full bg-primary-600 text-white py-2 px-4 rounded-lg hover:bg-primary-700 transition-colors font-medium"
               >
                 Add Torrent
               </button>
@@ -126,7 +126,7 @@ export const AddTorrentModal: React.FC<AddTorrentModalProps> = ({
                   type="file"
                   accept=".torrent"
                   onChange={handleFileChange}
-                  className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                  className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-600 focus:border-primary-600"
                 />
               </div>
               <p className="text-sm text-gray-600">
@@ -146,7 +146,7 @@ export const AddTorrentModal: React.FC<AddTorrentModalProps> = ({
                   type="file"
                   multiple
                   onChange={handleSeedFilesChange}
-                  className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                  className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-600 focus:border-primary-600"
                 />
               </div>
               <p className="text-sm text-gray-600">

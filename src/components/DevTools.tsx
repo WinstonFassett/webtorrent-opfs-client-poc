@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Database, Trash2, FolderOpen, RefreshCw } from 'lucide-react';
+import { Database, Trash2, FolderOpen, RefreshCw, Folder, File } from 'lucide-react';
 import { formatBytes } from '../utils/formatters';
 import { OPFSFileInfo } from '../utils/opfs';
 
@@ -127,7 +127,7 @@ export const DevTools: React.FC<DevToolsProps> = ({
             <button
               onClick={handleViewOPFS}
               disabled={isLoading}
-              className="flex items-center justify-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+              className="flex items-center justify-center gap-2 px-4 py-2 bg-primary-600 text-white rounded-lg hover:bg-primary-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
             >
               {isLoading ? (
                 <RefreshCw size={16} className="animate-spin" />
@@ -157,7 +157,7 @@ export const DevTools: React.FC<DevToolsProps> = ({
                 <h4 className="font-semibold text-gray-900">Storage Summary</h4>
                 <button
                   onClick={handleViewOPFS}
-                  className="text-blue-600 hover:text-blue-800 text-sm"
+                  className="text-primary-600 hover:text-primary-800 text-sm"
                 >
                   Refresh
                 </button>
@@ -184,7 +184,7 @@ export const DevTools: React.FC<DevToolsProps> = ({
                     <div key={index} className="flex items-center justify-between py-1 px-2 hover:bg-gray-50 rounded">
                       <div className="flex items-center gap-2">
                         <span className="text-gray-400">
-                          {item.type === 'directory' ? '📁' : '📄'}
+                          {item.type === 'directory' ? <Folder size={14} /> : <File size={14} />}
                         </span>
                         <span className="text-gray-900">{item.path}</span>
                       </div>
