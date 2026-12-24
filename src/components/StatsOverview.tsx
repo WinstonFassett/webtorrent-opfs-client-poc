@@ -25,8 +25,8 @@ export const StatsOverview: React.FC<StatsOverviewProps> = ({ stats }) => {
     <div className="grid grid-cols-2 md:grid-cols-5 gap-4 mb-8">
       <div className="bg-white rounded-xl shadow-md p-4 border border-gray-100">
         <div className="flex items-center gap-3">
-          <div className="p-2">
-            <Download size={20} className="text-gray-500" />
+          <div className="p-2 bg-primary-50 rounded-lg">
+            <Download size={20} className="text-primary-700" />
           </div>
           <div>
             <div className="text-lg font-semibold text-gray-900">
@@ -39,8 +39,8 @@ export const StatsOverview: React.FC<StatsOverviewProps> = ({ stats }) => {
 
       <div className="bg-white rounded-xl shadow-md p-4 border border-gray-100">
         <div className="flex items-center gap-3">
-          <div className="p-2">
-            <Upload size={20} className="text-gray-500" />
+          <div className="p-2 bg-green-50 rounded-lg">
+            <Upload size={20} className="text-green-700" />
           </div>
           <div>
             <div className="text-lg font-semibold text-gray-900">
@@ -53,8 +53,8 @@ export const StatsOverview: React.FC<StatsOverviewProps> = ({ stats }) => {
 
       <div className="bg-white rounded-xl shadow-md p-4 border border-gray-100">
         <div className="flex items-center gap-3">
-          <div className="p-2">
-            <Users size={20} className="text-gray-500" />
+          <div className="p-2 bg-teal-50 rounded-lg">
+            <Users size={20} className="text-teal-700" />
           </div>
           <div>
             <div className="text-lg font-semibold text-gray-900">{totalPeers}</div>
@@ -65,8 +65,8 @@ export const StatsOverview: React.FC<StatsOverviewProps> = ({ stats }) => {
 
       <div className="bg-white rounded-xl shadow-md p-4 border border-gray-100">
         <div className="flex items-center gap-3">
-          <div className="p-2">
-            <HardDrive size={20} className="text-gray-500" />
+          <div className="p-2 bg-orange-50 rounded-lg">
+            <HardDrive size={20} className="text-orange-700" />
           </div>
           <div>
             <div className="text-lg font-semibold text-gray-900">
@@ -79,8 +79,8 @@ export const StatsOverview: React.FC<StatsOverviewProps> = ({ stats }) => {
 
       <div className="bg-white rounded-xl shadow-md p-4 border border-gray-100">
         <div className="flex items-center gap-3">
-          <div className="p-2">
-            <Activity size={20} className="text-gray-500" />
+          <div className="p-2 bg-pink-50 rounded-lg">
+            <Activity size={20} className="text-pink-700" />
           </div>
           <div>
             <div className="text-lg font-semibold text-gray-900">{activeTorrents}</div>
