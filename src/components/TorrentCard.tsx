@@ -222,32 +222,32 @@ export const TorrentCard: React.FC<TorrentCardProps> = ({
   const getStatusColor = (status: string) => {
     switch (status) {
       case 'downloading':
-        return 'text-blue-600 bg-blue-50';
+        return 'text-green-700 bg-green-50';
       case 'seeding':
       case 'completed':
-        return 'text-green-600 bg-green-50';
+        return 'text-gray-700 bg-gray-100';
       case 'paused':
-        return 'text-gray-600 bg-gray-50';
+        return 'text-gray-700 bg-gray-100';
       case 'error':
-        return 'text-red-600 bg-red-50';
+        return 'text-red-700 bg-red-50';
       case 'stalled':
-        return 'text-yellow-600 bg-yellow-50';
+        return 'text-amber-800 bg-amber-50';
       default:
-        return 'text-gray-600 bg-gray-50';
+        return 'text-gray-700 bg-gray-100';
     }
   };
 
   const getProgressColor = (status: string) => {
     switch (status) {
       case 'downloading':
-        return 'bg-blue-500';
+        return 'bg-green-700';
       case 'seeding':
       case 'completed':
-        return 'bg-green-500';
+        return 'bg-gray-700';
       case 'stalled':
-        return 'bg-yellow-500';
+        return 'bg-amber-700';
       default:
-        return 'bg-gray-400';
+        return 'bg-gray-500';
     }
   };
 
@@ -272,14 +272,14 @@ export const TorrentCard: React.FC<TorrentCardProps> = ({
           <div className="flex items-center gap-2 ml-4">
             <button
               onClick={copyMagnetLink}
-              className="p-2 text-blue-600 hover:bg-blue-50 rounded-lg transition-colors"
+              className="p-2 text-gray-500 hover:text-gray-900 hover:bg-gray-100 rounded-lg transition-colors"
               title="Copy Magnet Link"
             >
               <Link size={18} />
             </button>
             <button
               onClick={showQRCode}
-              className="p-2 text-purple-600 hover:bg-purple-50 rounded-lg transition-colors"
+              className="p-2 text-gray-500 hover:text-gray-900 hover:bg-gray-100 rounded-lg transition-colors"
               title="Show QR Code"
             >
               <QrCode size={18} />
@@ -287,7 +287,7 @@ export const TorrentCard: React.FC<TorrentCardProps> = ({
             {torrent.files.length > 1 && (
               <button
                 onClick={() => setShowFiles(!showFiles)}
-                className="p-2 text-indigo-600 hover:bg-indigo-50 rounded-lg transition-colors"
+                className="p-2 text-gray-500 hover:text-gray-900 hover:bg-gray-100 rounded-lg transition-colors"
                 title="Show Files"
               >
                 <Folder size={18} />
@@ -296,7 +296,7 @@ export const TorrentCard: React.FC<TorrentCardProps> = ({
             <button
               onClick={torrent.files.length === 1 ? () => downloadFile(0) : downloadAllFiles}
               disabled={torrent.status !== 'completed' && torrent.status !== 'seeding' && torrent.progress < 0.999}
-              className="p-2 text-green-600 hover:bg-green-50 rounded-lg transition-colors"
+              className="p-2 text-gray-500 hover:text-gray-900 hover:bg-gray-100 rounded-lg transition-colors"
               title={torrent.files.length === 1 ? "Download File" : "Download All Files"}
             >
               <FileDown size={18} />
@@ -304,7 +304,7 @@ export const TorrentCard: React.FC<TorrentCardProps> = ({
             {torrent.paused ? (
               <button
                 onClick={() => onResume(torrent.infoHash)}
-                className="p-2 text-green-600 hover:bg-green-50 rounded-lg transition-colors"
+                className="p-2 text-gray-500 hover:text-gray-900 hover:bg-gray-100 rounded-lg transition-colors"
                 title="Resume"
               >
                 <Play size={18} />
@@ -312,7 +312,7 @@ export const TorrentCard: React.FC<TorrentCardProps> = ({
             ) : (
               <button
                 onClick={() => onPause(torrent.infoHash)}
-                className="p-2 text-yellow-600 hover:bg-yellow-50 rounded-lg transition-colors"
+                className="p-2 text-gray-500 hover:text-gray-900 hover:bg-gray-100 rounded-lg transition-colors"
                 title="Pause"
               >
                 <Pause size={18} />
@@ -352,28 +352,28 @@ export const TorrentCard: React.FC<TorrentCardProps> = ({
         {/* Stats Grid */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm">
           <div className="flex items-center gap-2 text-gray-600">
-            <Download size={16} className="text-blue-500" />
+            <Download size={16} className="text-gray-500" />
             <div>
               <div className="font-medium">{formatSpeed(torrent.downloadSpeed)}</div>
               <div className="text-xs text-gray-500">Down</div>
             </div>
           </div>
           <div className="flex items-center gap-2 text-gray-600">
-            <Upload size={16} className="text-green-500" />
+            <Upload size={16} className="text-gray-500" />
             <div>
               <div className="font-medium">{formatSpeed(torrent.uploadSpeed)}</div>
               <div className="text-xs text-gray-500">Up</div>
             </div>
           </div>
           <div className="flex items-center gap-2 text-gray-600">
-            <Users size={16} className="text-purple-500" />
+            <Users size={16} className="text-gray-500" />
             <div>
               <div className="font-medium">{torrent.numPeers}</div>
               <div className="text-xs text-gray-500">Peers</div>
             </div>
           </div>
           <div className="flex items-center gap-2 text-gray-600">
-            <HardDrive size={16} className="text-orange-500" />
+            <HardDrive size={16} className="text-gray-500" />
             <div>
               <div className="font-medium">{torrent.ratio.toFixed(2)}</div>
               <div className="text-xs text-gray-500">Ratio</div>
@@ -390,7 +390,7 @@ export const TorrentCard: React.FC<TorrentCardProps> = ({
             {torrent.files.length > 1 && (
               <button
                 onClick={() => setShowFiles(!showFiles)}
-                className="flex items-center gap-1 text-sm text-blue-600 hover:text-blue-800 transition-colors"
+                className="flex items-center gap-1 text-sm text-gray-700 hover:text-gray-900 transition-colors"
               >
                 {showFiles ? <ChevronDown size={16} /> : <ChevronRight size={16} />}
                 {showFiles ? 'Hide' : 'Show'} Files
@@ -418,7 +418,7 @@ export const TorrentCard: React.FC<TorrentCardProps> = ({
                   className={`ml-2 p-1 rounded transition-colors ${
                     (torrent.status !== 'completed' && torrent.status !== 'seeding' && torrent.progress < 0.999)
                       ? 'text-gray-400 cursor-not-allowed' 
-                      : 'text-green-600 hover:bg-green-50'
+                      : 'text-gray-500 hover:text-gray-900 hover:bg-gray-100'
                   }`}
                   title="Download File"
                 >
