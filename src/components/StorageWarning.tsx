@@ -37,24 +37,24 @@ export const StorageWarning: React.FC<StorageWarningProps> = ({
 
   if (opfsSupported) {
     return (
-      <div className="bg-green-50 border border-green-200 rounded-xl p-4 mb-6">
+      <div className="bg-white rounded-xl shadow-md p-4 mb-6 border border-gray-100">
         <div className="flex items-start gap-3">
-          <CheckCircle className="text-green-600 mt-0.5" size={20} />
+          <CheckCircle className="text-gray-700 mt-0.5" size={20} />
           <div className="flex-1">
             <div className="flex items-center justify-between mb-2">
-              <h3 className="text-sm font-semibold text-green-800">
+              <h3 className="text-sm font-semibold text-gray-900">
                 OPFS Storage Active
               </h3>
               <button
                 onClick={refreshStorage}
                 disabled={isRefreshing}
-                className="flex items-center gap-1 px-2 py-1 text-xs text-green-700 hover:text-green-800 hover:bg-green-100 rounded transition-colors disabled:opacity-50"
+                className="flex items-center gap-1 px-2 py-1 text-xs text-gray-600 hover:text-gray-900 hover:bg-gray-100 rounded transition-colors disabled:opacity-50"
               >
                 <RefreshCw size={12} className={isRefreshing ? 'animate-spin' : ''} />
                 Refresh
               </button>
             </div>
-            <div className="text-sm text-green-700 space-y-2">
+            <div className="text-sm text-gray-600 space-y-2">
               <div className="flex items-center gap-2">
                 <HardDrive size={16} />
                 <span>Files are stored persistently using Origin Private File System</span>
@@ -76,9 +76,9 @@ export const StorageWarning: React.FC<StorageWarningProps> = ({
                     </span>
                   </div>
                   {storageInfo.usage && storageInfo.quota && (
-                    <div className="w-full bg-green-200 rounded-full h-2">
+                    <div className="w-full bg-gray-200 rounded-full h-2">
                       <div
-                        className="bg-green-600 h-2 rounded-full transition-all duration-300"
+                        className="bg-gray-900 h-2 rounded-full transition-all duration-300"
                         style={{ width: `${Math.min(getStorageUsagePercentage(), 100)}%` }}
                       />
                     </div>
